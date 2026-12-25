@@ -1,0 +1,166 @@
+.figures {
+  color: white;
+  padding: 42px 0 50px;
+  background: linear-gradient(100deg,#091a40 35%,#0b2046dc), url('../images/roof.webp') center 68% / cover;
+}
+.figures .eyebrow { margin: 0 0 26px; }
+.figures dl { display: grid; grid-template-columns: repeat(4,1fr); margin: 0; }
+.figures dl div { display: flex; flex-direction: column-reverse; justify-content: end; }
+.figures dl div + div { border-left: 1px solid #ffffff42; padding-left: 18%; }
+.figures dt { font-weight: 400; color: #dae4fa; }
+.figures dd { margin: 0 0 8px; font-size: clamp(40px,4.2vw,68px); line-height: 1.1; font-weight: 500; }
+.network-layout, .resources { display: grid; grid-template-columns: 46% 1fr; align-items: center; gap: 6%; }
+.network-layout { grid-template-rows: auto auto; row-gap: 0; }
+.network-heading { align-self: end; }
+.network-directory { align-self: start; }
+.map-field {
+  grid-row: 1 / 3;
+  position: relative;
+  background: radial-gradient(#cad7e855 1px,transparent 1.4px) 0 0 / 14px 14px, #f5f8fc;
+  padding: 16px;
+  border-radius: 14px;
+}
+#thailand {
+  position: relative;
+  width: min(100%,330px);
+  aspect-ratio: 330 / 560;
+  background: url('../images/thailand.svg') center / contain no-repeat;
+  margin: auto;
+}
+#thailand button {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  width: 13px;
+  height: 13px;
+  font-size: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--navy);
+}
+#thailand button:is([aria-pressed=true],:hover,:focus-visible) {
+  background: var(--red);
+  box-shadow: 0 0 0 5px #cf203630;
+  z-index: 1;
+}
+#selected-province {
+  position: absolute;
+  top: 62%;
+  left: 48%;
+  padding: 5px 12px;
+  background: var(--navy);
+  color: white;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+.map-key { position: absolute; bottom: 16px; left: 20px; font-size: 13px; color: #53617b; }
+.map-key::before { content: '●'; color: var(--red); margin-right: 6px; }
+#network .eyebrow, #clients .eyebrow { color: var(--red); margin-bottom: 12px; font-size: 12px; }
+#network h2 { margin-bottom: 10px; }
+#provinces { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+#provinces button { padding: 9px 4px; border: 1px solid var(--line); border-radius: 6px; }
+#provinces button:hover { border-color: var(--navy); }
+#provinces [aria-pressed=true] { background: var(--navy); color: white; }
+#province-details { margin: 20px 0; border-left: 3px solid var(--red); padding: 8px 14px; background: #f5f8fc; }
+#province-details div, .network-actions, .market-access, .annual { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+#province-details div { padding: 4px 0; font-size: 15px; }
+#province-details span { margin-right: auto; font-weight: 500; }
+#network .action, .annual .action { width: fit-content; height: 46px; padding: 0 18px; gap: 10px; }
+#clients, #contract { background: white; }
+.resources { align-items: stretch; margin: 28px auto; }
+.annual { background: linear-gradient(130deg,#112958,#071636); color: white; padding: 32px 6%; border-radius: 12px; gap: 8%; flex-wrap: nowrap; }
+.annual img { width: 37%; box-shadow: 0 10px 24px #0005; }
+.annual small { letter-spacing: .12em; }
+.resources h3 { font-size: clamp(20px,1.8vw,28px); }
+.annual h3 { margin: 10px 0 26px; }
+.annual .action { margin-bottom: 14px; }
+.annual a:hover { color: white; text-decoration: underline; }
+#latest a { display: block; padding: 14px 0; border-bottom: 1px solid #d5dfea; }
+#latest time { display: block; color: #56637c; font-size: 14px; }
+.disclosures .factsheet { display: inline-block; margin-top: 18px; }
+.market-access { background: #f3f6fb; padding: 18px 24px; border-radius: 10px; gap: 12px 28px; }
+.market-access strong { margin-right: auto; font-size: 24px; }
+.market-access small { font-size: 16px; color: #56637c; }
+
+@media (max-width: 991px) {
+  .network-layout, .resources { grid-template-columns: 1fr; gap: 28px; }
+  .network-layout { row-gap: 16px; }
+  .map-field { grid-row: 2; padding-bottom: 34px; }
+  .network-heading p { margin: 0; }
+  #thailand { width: min(100%,260px); }
+  .figures dl { grid-template-columns: 1fr 1fr; gap: 24px 0; }
+  .figures dl div:nth-child(odd) { border: 0; padding: 0; }
+  .annual img { max-width: 160px; }
+  .market-access strong { width: 100%; }
+}
+@media (max-width: 576px) {
+  .figures dt { font-size: 14px; }
+  .figures dl div + div { padding-left: 12%; }
+  #provinces { grid-template-columns: repeat(2,1fr); font-size: 14px; }
+  #province-details span { width: 100%; }
+  #province-details div { font-size: 14px; gap: 0 10px; }
+  #network .action, .annual .action { padding: 0 10px; flex: none; }
+  .annual { padding: 22px 14px; gap: 6%; }
+  .annual small { font-size: 11px; }
+  .annual h3 { margin: 8px 0 14px; }
+  .annual img { width: 34%; }
+  .map-key { bottom: 8px; }
+}
+
+#products { border-top: 1px solid var(--line); }
+#products .eyebrow { color: var(--red); font-size: 12px; margin-bottom: 12px; }
+.product-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; margin: 30px 0 24px; }
+.product-pair article { display: flex; flex-direction: column; align-items: start; }
+.product-preview { width: 100%; position: relative; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: #e3e8f0; }
+.product-preview img { width: 100%; aspect-ratio: 16/9; object-fit: contain; display: block; }
+.product-preview i {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: white;
+  border-radius: 50%;
+  padding: 12px;
+}
+.product-preview:hover i { color: white; background: var(--navy); }
+.product-pair h3 { margin: 24px 0 10px; font-size: clamp(22px,2vw,30px); }
+.product-pair a { margin-top: auto; color: var(--red); font-weight: 500; }
+.product-pair a:hover { text-decoration: underline; }
+#products small { color: #586780; }
+#product-view { width: min(92vw,1200px); margin: auto; padding: 0; border: 0; border-radius: 12px; color: var(--navy); }
+#product-view::backdrop { background: #061331c9; }
+#product-view form { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 8px 20px; }
+#product-view button { min-width: 44px; font: 30px/44px Arial,sans-serif; }
+#product-view img { display: block; width: 100%; max-height: 74dvh; object-fit: contain; }
+@media (max-width: 767px) {
+  .product-pair { grid-template-columns: 1fr; }
+  .product-pair h3 { margin-top: 16px; }
+}
+
+.views, .product-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.views button { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 14px; }
+.views button:hover { border-color: var(--navy); }
+.views button[aria-pressed=true] { background: var(--navy); color: white; }
+.views button[data-image*="760-"]::before {
+  content: '';
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #692d2d;
+}
+.views button[data-image*="black"]::before { background: #151515; }
+.views button[data-image*="brown"]::before { background: #49332f; }
+.views button[aria-pressed=true]::before { outline: 1px solid white; }
+.product-links { margin-top: auto; gap: 12px 20px; }
+.product-links a + a { color: var(--navy); }
+.product-preview img[src*="rodtank/"] { object-fit: cover; }
+.product-preview img[src*="760-"] { object-fit: contain; background: #f6f6f6; }
+#projects .eyebrow, #updates .eyebrow { font-size: 12px; color: var(--red); margin-bottom: 12px; }
+#projects .product-pair { margin-bottom: 0; }
+#projects .product-preview img { aspect-ratio: 1.5; object-position: center 70%; }
+#projects h3 { margin-top: 16px; }
+#network, .corp-exec { background: #f3f6fb; }
+.map-field, #province-details { background-color: white; }
+#updates { background: #f3f6fb; }
+#updates .factsheet { display: inline-block; margin-top: 24px; }

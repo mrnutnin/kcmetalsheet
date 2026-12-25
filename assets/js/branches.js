@@ -1,6 +1,16 @@
 const search = document.querySelector('#search');
 const list = document.querySelector('#list');
-const branches = [...list.querySelectorAll('article')];
+const branches = locations.map(({ th, en, province, coords, address, phones }) => {
+  const item = document.createElement('article');
+  Object.assign(item.dataset, { coords, province });
+  const links = phones.map(phone => `<a href="tel:${phone.replaceAll('-', '')}">${phone}</a>`);
+  item.innerHTML = `
+    <button type="button" data-th="${th}" data-en="${en}">${th}</button>
+    <address lang="th">${address}</address>
+    <div class="phones"><i class="fa fa-phone"></i> ${links.join(' · ')}</div>`;
+  list.append(item);
+  return item;
+});
 const map = document.querySelector('#map');
 const frame = map.querySelector('iframe');
 const empty = document.querySelector('#empty');
@@ -35,7 +45,7 @@ function filterBranches() {
     const address = branch.querySelector('address').textContent;
     const text = [th, en, address, branch.querySelector('.phones').textContent];
     branch.hidden = !text.some(value => normalize(value).includes(query));
-    if (!branch.hidden) provinces.add(address.split('จ.').pop().split(/\s+/)[0]);
+    if (!branch.hidden) provinces.add(branch.dataset.province);
     return !branch.hidden;
   });
   document.querySelector('#count').textContent = matches.length;
@@ -56,5 +66,6 @@ empty.querySelector('button').onclick = () => {
   filterBranches();
   search.focus();
 };
+search.value = new URLSearchParams(location.search).get('province') || '';
 search.oninput = filterBranches;
 filterBranches();

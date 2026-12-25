@@ -1,5 +1,8 @@
 function setLang(lang) {
     document.documentElement.lang = lang;
+    document.querySelectorAll('[data-href-th]').forEach(link => {
+        link.href = link.getAttribute('data-href-' + lang);
+    });
     document.querySelectorAll("[data-placeholder-th]").forEach(input => {
         input.placeholder = input.getAttribute("data-placeholder-" + lang);
     });

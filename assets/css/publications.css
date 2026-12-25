@@ -63,3 +63,9 @@ article div > a { font-size: 18px; font-weight: 500; }
 @media (max-width: 420px) {
   form { grid-template-columns: 1fr; }
 }
+.file-options { display: flex; gap: 8px; flex-wrap: wrap; flex-direction: column; }
+.file-options .download { font-size: 15px; padding: 0 10px; }
+@media (max-width: 700px) {
+  .file-options { grid-column: 2; flex-direction: row; }
+  .file-options .download { min-width: 0; font-size: 14px; gap: 6px; }
+}

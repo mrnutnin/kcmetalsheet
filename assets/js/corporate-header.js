@@ -6,7 +6,7 @@ header.innerHTML = `
       <nav id="links">
         <a href="index.html#top"><span data-th="หน้าแรก" data-en="Home">หน้าแรก</span></a>
         <a href="index.html#governance"><span data-th="เกี่ยวกับเรา" data-en="About us">เกี่ยวกับเรา</span></a>
-        <a href="https://shop.rodtank.com/"><span data-th="สินค้าและบริการ" data-en="Products">สินค้าและบริการ</span></a>
+        <a href="index.html#products"><span data-th="สินค้าและบริการ" data-en="Products">สินค้าและบริการ</span></a>
         <a href="index.html#services"><span data-th="นักลงทุนสัมพันธ์" data-en="Investor relations">นักลงทุนสัมพันธ์</span></a>
         <a href="location-warehouse.html"><span data-th="ค้นหาสาขา" data-en="Branches">ค้นหาสาขา</span></a>
         <a href="index.html#contract" class="mobile-contact"><span data-th="ติดต่อเรา" data-en="Contact us">ติดต่อเรา</span></a>
