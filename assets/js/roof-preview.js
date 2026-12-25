@@ -142,10 +142,16 @@ function startPreview({ Vector3, Euler }) {
   });
   updateRoof();
   new ResizeObserver(draw).observe(canvas);
-  canvas.onpointerdown = event => canvas.setPointerCapture(event.pointerId);
+  let lastX;
+  canvas.onpointerdown = event => {
+    if (!event.isPrimary) return;
+    lastX = event.clientX;
+    canvas.setPointerCapture(event.pointerId);
+  };
   canvas.onpointermove = event => {
-    if (!canvas.hasPointerCapture(event.pointerId)) return;
-    yaw += event.movementX * .012;
+    if (!event.isPrimary || !canvas.hasPointerCapture(event.pointerId)) return;
+    yaw += (event.clientX - lastX) * .012;
+    lastX = event.clientX;
     draw();
   };
   document.querySelector('#left').onclick = () => { yaw -= Math.PI/6; draw(); };
