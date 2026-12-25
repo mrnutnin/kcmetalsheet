@@ -1,0 +1,43 @@
+body { background: #f3f6fb; }
+header { background: white; }
+.calculator { padding: 42px 0 62px; }
+.calculator .eyebrow { color: var(--red); font-size: 12px; }
+.calculator h1 { font-size: clamp(28px, 3.2vw, 46px); margin: 12px 0 8px; }
+.calculator p, .calculator small { color: #536381; }
+.calculator small { display: block; line-height: 1.55; }
+.calculator h2 { font-size: 22px; }
+.calculator h3 { font-size: 17px; margin: 22px 0 10px; }
+.workspace { display: grid; grid-template-columns: minmax(380px, 40%) 1fr; gap: 22px; margin: 26px 0 22px; }
+.boq .bar-row { justify-content: flex-start; gap: 20px; }
+#print { gap: 10px; height: 44px; padding: 0 18px; }
+#print:disabled { opacity: .5; }
+#spec { margin: 16px 0; }
+.boq table { width: 100%; text-align: right; font-variant-numeric: tabular-nums; margin-bottom: 16px; }
+.boq :is(td,th) { padding: 12px 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.boq th { font-weight: 500; }
+.boq tr > :first-child { text-align: left; }
+.boq tfoot { background: #edf2fa; font-weight: 500; }
+@media (max-width: 991px) {
+  .workspace { grid-template-columns: 1fr; }
+}
+@media (max-width: 575px) {
+  .calculator { width: 94%; padding-top: 26px; }
+  .tools { gap: 4px; }
+  #print { width: calc(100% - 40px); font-size: 14px; }
+}
+@media screen and (max-width: 575px) {
+  .boq table, .boq tbody, .boq tfoot, .boq tr { display: block; }
+  .boq thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .boq :is(td,th) { display: flex; justify-content: space-between; padding: 4px 10px; border: 0; }
+  .boq td::before { content: attr(data-label-th); color: #536381; }
+  :lang(en) .boq td::before { content: attr(data-label-en); }
+  .boq tr { border-top: 1px solid var(--line); padding: 8px 0; }
+  .boq tr > :first-child { font-weight: 500; }
+}
+@media print {
+  header, #shared-footer, .workspace, #print, .calculator > p:not(#sample-note) { display: none !important; }
+  body { background: white; }
+  .calculator { width: 100%; padding: 0; }
+  .boq { padding: 0; border: 0; }
+  .boq table { table-layout: auto; font-size: 12pt; }
+}

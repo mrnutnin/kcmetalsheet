@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="assets/css/home.css?v=042662070591">
   <link rel="stylesheet" href="assets/css/stories.css?v=47dbbaa7f87b">
   <link rel="stylesheet" href="assets/css/showroom.css?v=296ad3d9df0c">
+  <link rel="stylesheet" href="assets/css/roof-inputs.css?v=965f57cd6743">
 </head>
 
 <body id="top">
@@ -197,6 +198,7 @@
           <a href="#product-4" class="factsheet"><span data-th="ดูระบบโซลาร์เซลล์" data-en="Explore solar systems">ดูระบบโซลาร์เซลล์</span> →</a>
         </div>
       </div>
+      <a class="factsheet" href="#quick-roof"><span data-th="คำนวณแผ่นหลังคา" data-en="Roof calculator">คำนวณแผ่นหลังคา</span> →</a>
       <small class="model-note"><span data-th="แบบจำลองแสดงตำแหน่งติดตั้งโดยประมาณ สีและสัดส่วนอาจต่างจากสินค้าจริง" data-en="Illustrative layout only. Actual colours and dimensions may vary.">แบบจำลองแสดงตำแหน่งติดตั้งโดยประมาณ สีและสัดส่วนอาจต่างจากสินค้าจริง</span></small>
     </div>
   </section>
@@ -271,6 +273,54 @@
     </div>
   </section>
 
+  <section id="quick-roof" class="corp-section" aria-labelledby="quick-heading">
+    <div class="container">
+      <div class="eyebrow">ROOF CALCULATOR</div>
+      <h2 id="quick-heading"><span data-th="คำนวณแผ่นหลังคา" data-en="Quick roof estimate">คำนวณแผ่นหลังคา</span></h2>
+      <div class="quick-layout">
+        <form id="dimensions" autocomplete="off">
+          <div class="bar-row">
+            <strong><span data-th="วัดตามผิวหลังคารวมระยะยื่น" data-en="Measure the roof surface including overhangs">วัดตามผิวหลังคารวมระยะยื่น</span></strong>
+            <button type="reset"><i class="fa fa-undo" aria-hidden="true"></i> <span data-th="ล้างค่า" data-en="Clear">ล้างค่า</span></button>
+          </div>
+          <div id="roof-inputs"></div>
+          <button id="example" type="button"><span data-th="ใช้ค่าตัวอย่าง" data-en="Load example">ใช้ค่าตัวอย่าง</span></button>
+        </form>
+        <section class="preview" data-src="assets/js/roof-preview.js?v=faad4125f837" aria-label="ภาพประกอบ / Preview">
+          <div class="bar-row">
+            <strong><span data-th="ภาพจำลอง 3D" data-en="3D preview">ภาพจำลอง 3D</span></strong>
+            <div class="tools">
+              <button id="left" aria-label="หมุนซ้าย / Rotate left"><i class="fa fa-rotate-left"></i></button>
+              <button id="right" aria-label="หมุนขวา / Rotate right"><i class="fa fa-rotate-right"></i></button>
+              <button id="home-view" aria-label="มุมเริ่มต้น / Reset view"><i class="fa fa-home"></i></button>
+            </div>
+          </div>
+          <canvas id="roof-model" aria-label="W และ D แนวชายคา A และ B แนวลาด / W and D eaves, A and B slopes"></canvas>
+          <p id="no-model" hidden><span data-th="กรอกความกว้างชายคาและความยาวตามแนวลาดเพื่อดูภาพ" data-en="Enter the eave width and slope lengths to preview your roof.">กรอกความกว้างชายคาและความยาวตามแนวลาดเพื่อดูภาพ</span></p>
+          <p id="fallback" hidden><span data-th="เปิดภาพจำลองไม่ได้ ยังสามารถคำนวณจากขนาดที่กรอกได้" data-en="Preview unavailable. The calculator still works.">เปิดภาพจำลองไม่ได้ ยังสามารถคำนวณจากขนาดที่กรอกได้</span></p>
+          <small><span data-th="ลากเพื่อหมุน · มุมลาดและลอนใช้ประกอบภาพเท่านั้น" data-en="Drag to rotate · Pitch and ribs are illustrative">ลากเพื่อหมุน · มุมลาดและลอนใช้ประกอบภาพเท่านั้น</span></small>
+        </section>
+        <div class="quick-results">
+          <div class="quick-summary">
+            <h3><span data-th="ปริมาณแผ่นลอน 760" data-en="760-profile sheets">ปริมาณแผ่นลอน 760</span></h3>
+            <small id="sample-note"><span data-th="ใช้สเปกตัวอย่าง กดล้างค่าเพื่อกรอกข้อมูลจริง" data-en="Example specifications. Clear to enter your own data.">ใช้สเปกตัวอย่าง กดล้างค่าเพื่อกรอกข้อมูลจริง</span></small>
+            <p id="problem" role="status"></p>
+          </div>
+          <div class="totals" aria-live="polite">
+            <div><span data-th="จำนวนแผ่น" data-en="Sheets">จำนวนแผ่น</span><strong id="sheets">—</strong></div>
+            <div><span data-th="พื้นที่ (ตร.ม.)" data-en="Area (m²)">พื้นที่ (ตร.ม.)</span><strong id="area">—</strong></div>
+            <div><span data-th="ยาวรวม (ม.)" data-en="Total length (m)">ยาวรวม (ม.)</span><strong id="length">—</strong></div>
+          </div>
+          <a class="action" id="open-roof" href="roof-calculator.html" target="_blank" rel="noopener"><span data-th="ดูรายการวัสดุ / พิมพ์ PDF" data-en="View materials / Print PDF">ดูรายการวัสดุ / พิมพ์ PDF</span> ↗</a>
+          <div class="quick-notes">
+            <small><span data-th="ปัดจำนวนแผ่นขึ้นแยกแต่ละผืน คำนวณจากหน้ากว้างหลังซ้อนทับ" data-en="Sheet count is rounded up per face using effective cover width.">ปัดจำนวนแผ่นขึ้นแยกแต่ละผืน คำนวณจากหน้ากว้างหลังซ้อนทับ</span></small>
+            <small id="hip-note" hidden><span data-th="ปั้นหยาใช้แผ่นเต็มยาว A ทุกแผ่นก่อนตัดเฉียง ความยาวรวมยังไม่หักเศษที่นำกลับมาใช้ได้" data-en="Hip estimate uses full blanks of length A before diagonal cuts, without reusing offcuts.">ปั้นหยาใช้แผ่นเต็มยาว A ทุกแผ่นก่อนตัดเฉียง ความยาวรวมยังไม่หักเศษที่นำกลับมาใช้ได้</span></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="corp-section" id="products" aria-labelledby="products-title">
     <div class="container">
       <div class="eyebrow">OUR PRODUCTS</div>
@@ -290,6 +340,7 @@
           <h3 data-th="หลังคาเหล็กเมทัลชีท" data-en="Metal sheet roofing">หลังคาเหล็กเมทัลชีท</h3>
           <p data-th="หลังคาเหล็กตรารถถัง ลอน 760 สั่งตัดตามความยาวที่ต้องการ เลือกดูตัวอย่างสีและรหัสสินค้าก่อนขอใบเสนอราคา" data-en="Rodtank 760 roofing is cut to length. Preview the colours and product codes before requesting a quote.">หลังคาเหล็กตรารถถัง ลอน 760 สั่งตัดตามความยาวที่ต้องการ เลือกดูตัวอย่างสีและรหัสสินค้าก่อนขอใบเสนอราคา</p>
           <div class="product-links">
+            <a class="factsheet" href="#quick-roof"><span data-th="คำนวณแผ่นหลังคา" data-en="Roof calculator">คำนวณแผ่นหลังคา</span> →</a>
             <a href="https://shop.rodtank.com/"><span data-th="เลือกซื้อสินค้า" data-en="Shop roofing">เลือกซื้อสินค้า</span> ↗</a>
             <a href="https://www.facebook.com/metalsheet.Rodtang/posts/pfbid0284zaKjQ4Egav7uWQD8nZEq7iF2Zwc4Uxc8vyav1ZFhuPqyp9CxB4s7AXefVs7gEMl" target="_blank" rel="noopener"><span data-th="ดูชุดสีลอน 760" data-en="View 760 colours">ดูชุดสีลอน 760</span> ↗</a>
           </div>
@@ -567,5 +618,6 @@
   <script src="assets/js/home.js?v=d78de539d040"></script>
   <script type="module" src="assets/js/showroom.js?v=b704f4ed24be"></script>
   <script src="assets/js/footer-loader.js?v=3f3c60677637"></script>
+  <script src="assets/js/roof-calculator.js?v=4f0da5066782"></script>
 </body>
 </html>

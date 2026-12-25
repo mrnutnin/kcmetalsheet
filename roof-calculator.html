@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>คำนวณแผ่นหลังคาเมทัลชีท 3D | KCM</title>
+  <meta name="description" content="ประเมินจำนวนแผ่นหลังคาเมทัลชีทลอน 760 สำหรับหลังคาจั่ว ปั้นหยา และหมาแหงน ดูภาพ 3D และพิมพ์รายการวัสดุเบื้องต้น">
+  <link rel="canonical" href="https://kcmetalsheet.co.th/roof-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="KCM หลังคาเมทัลชีทตรารถถัง">
+  <meta property="og:url" content="https://kcmetalsheet.co.th/roof-calculator.html">
+  <meta property="og:title" content="คำนวณแผ่นหลังคาเมทัลชีท 3D | KCM">
+  <meta property="og:description" content="ประเมินจำนวนแผ่นหลังคาเมทัลชีทลอน 760 สำหรับหลังคาจั่ว ปั้นหยา และหมาแหงน ดูภาพ 3D และพิมพ์รายการวัสดุเบื้องต้น">
+  <meta property="og:image" content="https://kcmetalsheet.co.th/assets/images/rodtank-building.jpeg">
+  <meta property="og:image:alt" content="อาคารพร้อมป้ายรถถัง Rodtank">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800&display=swap"
+    rel="stylesheet">
+
+  <link href="vendor/bootstrap/css/bootstrap.min.css?v=62f74b1cf824" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/fontawesome.css?v=44ce297fce50">
+  <link rel="stylesheet" href="assets/css/index-corporate.css?v=926454e5ecb1">
+  <link rel="stylesheet" href="assets/css/roof-inputs.css?v=965f57cd6743">
+  <link rel="stylesheet" href="assets/css/roof-calculator.css?v=bc8265d4d502">
+</head>
+
+<body id="top">
+  <header data-page="index.html#products"></header>
+  <script src="assets/js/corporate-header.js?v=9e237597da5b"></script>
+
+  <main class="container calculator">
+    <div class="eyebrow">KCM / ROOF CALCULATOR</div>
+    <h1><span data-th="คำนวณแผ่นหลังคาเมทัลชีท" data-en="Metal roof calculator">คำนวณแผ่นหลังคาเมทัลชีท</span></h1>
+    <p><span data-th="สำหรับลอน 760 ใช้แผ่นเดียวยาวตลอดแนวลาด วัดตามผิวหลังคาจริงรวมระยะยื่นแล้ว" data-en="For 760-profile roofs with continuous sheets. Measure along the roof surface, including overhangs.">สำหรับลอน 760 ใช้แผ่นเดียวยาวตลอดแนวลาด วัดตามผิวหลังคาจริงรวมระยะยื่นแล้ว</span></p>
+      <p id="sample-note"><span data-th="กำลังใช้ค่าตัวอย่าง ไม่ใช่สเปกที่ยืนยันแล้ว กด “ล้างค่า” เพื่อเริ่มงานจริง" data-en="Example data only, not verified specifications. Select Clear to start your own estimate.">กำลังใช้ค่าตัวอย่าง ไม่ใช่สเปกที่ยืนยันแล้ว กด “ล้างค่า” เพื่อเริ่มงานจริง</span></p>
+    <div class="workspace">
+      <form id="dimensions" autocomplete="off">
+        <div class="bar-row">
+          <h2><span data-th="ขนาดหลังคา" data-en="Roof dimensions">ขนาดหลังคา</span></h2>
+          <button type="reset"><i class="fa fa-undo" aria-hidden="true"></i> <span data-th="ล้างค่า" data-en="Clear">ล้างค่า</span></button>
+        </div>
+        <div id="roof-inputs"></div>
+        <small><span data-th="ตรวจสอบความกว้างใช้งานและความยาวสูงสุดกับผู้ผลิตก่อนใช้ผลคำนวณ" data-en="Confirm cover width and maximum length with the manufacturer before using the estimate.">ตรวจสอบความกว้างใช้งานและความยาวสูงสุดกับผู้ผลิตก่อนใช้ผลคำนวณ</span></small>
+        <button id="example" type="button"><span data-th="ใช้ค่าตัวอย่าง" data-en="Load example">ใช้ค่าตัวอย่าง</span></button>
+      </form>
+      <section class="preview" aria-label="ภาพประกอบ / Preview">
+        <div class="bar-row">
+          <strong><span data-th="ภาพจำลอง 3D" data-en="3D preview">ภาพจำลอง 3D</span></strong>
+          <div class="tools">
+            <button id="left" aria-label="หมุนซ้าย / Rotate left"><i class="fa fa-rotate-left"></i></button>
+            <button id="right" aria-label="หมุนขวา / Rotate right"><i class="fa fa-rotate-right"></i></button>
+            <button id="home-view" aria-label="มุมเริ่มต้น / Reset view"><i class="fa fa-home"></i></button>
+          </div>
+        </div>
+        <canvas id="roof-model" aria-label="W และ D แนวชายคา A และ B แนวลาด / W and D eaves, A and B slopes"></canvas>
+        <p id="no-model" hidden><span data-th="กรอกความกว้างชายคาและความยาวตามแนวลาดเพื่อดูภาพ" data-en="Enter the eave width and slope lengths to preview your roof.">กรอกความกว้างชายคาและความยาวตามแนวลาดเพื่อดูภาพ</span></p>
+        <p id="fallback" hidden><span data-th="เปิดภาพจำลองไม่ได้ ยังสามารถคำนวณจากขนาดที่กรอกได้" data-en="Preview unavailable. The calculator still works.">เปิดภาพจำลองไม่ได้ ยังสามารถคำนวณจากขนาดที่กรอกได้</span></p>
+        <small><span data-th="ลากเพื่อหมุน · มุมลาดและลอนใช้ประกอบภาพเท่านั้น" data-en="Drag to rotate · Pitch and ribs are illustrative">ลากเพื่อหมุน · มุมลาดและลอนใช้ประกอบภาพเท่านั้น</span></small>
+        <div class="totals" aria-live="polite">
+          <div><span data-th="จำนวนแผ่น" data-en="Sheets">จำนวนแผ่น</span><strong id="sheets">—</strong></div>
+          <div><span data-th="พื้นที่ (ตร.ม.)" data-en="Area (m²)">พื้นที่ (ตร.ม.)</span><strong id="area">—</strong></div>
+          <div><span data-th="ยาวรวม (ม.)" data-en="Total length (m)">ยาวรวม (ม.)</span><strong id="length">—</strong></div>
+        </div>
+      </section>
+    </div>
+    <section class="boq">
+      <div class="bar-row">
+        <h2><span data-th="รายการวัสดุเบื้องต้น" data-en="Estimated materials">รายการวัสดุเบื้องต้น</span></h2>
+        <button class="action" id="print" disabled><i class="fa fa-print" aria-hidden="true"></i><span data-th="พิมพ์ / บันทึก PDF" data-en="Print / Save PDF">พิมพ์ / บันทึก PDF</span></button>
+      </div>
+      <p id="problem" role="status"></p>
+      <small id="hip-note" hidden><span data-th="ปั้นหยาใช้แผ่นเต็มยาว A ทุกแผ่นก่อนตัดเฉียง ความยาวรวมยังไม่หักเศษที่นำกลับมาใช้ได้" data-en="Hip estimate uses full blanks of length A before diagonal cuts, without reusing offcuts.">ปั้นหยาใช้แผ่นเต็มยาว A ทุกแผ่นก่อนตัดเฉียง ความยาวรวมยังไม่หักเศษที่นำกลับมาใช้ได้</span></small>
+      <div id="estimate" hidden>
+        <p id="spec"></p>
+        <table>
+          <thead><tr><th><span data-th="ผืน" data-en="Face">ผืน</span></th><th><span data-th="กว้าง (ม.)" data-en="Width (m)">กว้าง (ม.)</span></th><th><span data-th="ยาวก่อนตัด (ม.)" data-en="Blank (m)">ยาวก่อนตัด (ม.)</span></th><th><span data-th="แผ่น" data-en="Sheets">แผ่น</span></th><th><span data-th="พื้นที่ (ตร.ม.)" data-en="Area (m²)">พื้นที่ (ตร.ม.)</span></th><th><span data-th="ยาวรวม (ม.)" data-en="Total (m)">ยาวรวม (ม.)</span></th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><th colspan="3"><span data-th="รวม" data-en="Total">รวม</span></th><td></td><td></td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <small><span data-th="จำนวนแผ่นต่อผืนคิดจากความกว้างชายคาหารด้วยความกว้างใช้งานแล้วปัดขึ้น พื้นที่คิดตามผิวหลังคา ไม่รวมเศษเผื่อ ครอบ สกรู และอุปกรณ์ติดตั้ง" data-en="Sheets per face = eave width divided by effective cover, rounded up. Area follows the roof surface. Extra waste, flashings, screws and accessories are excluded.">จำนวนแผ่นต่อผืนคิดจากความกว้างชายคาหารด้วยความกว้างใช้งานแล้วปัดขึ้น พื้นที่คิดตามผิวหลังคา ไม่รวมเศษเผื่อ ครอบ สกรู และอุปกรณ์ติดตั้ง</span></small>
+    </section>
+  </main>
+  <div id="shared-footer"></div>
+  <script src="assets/js/language-switch.js?v=2c6960841f4e"></script>
+  <script src="assets/js/footer-loader.js?v=3f3c60677637"></script>
+  <script src="assets/js/roof-calculator.js?v=4f0da5066782"></script>
+  <script type="module" src="assets/js/roof-preview.js?v=faad4125f837"></script>
+</body>
+</html>
