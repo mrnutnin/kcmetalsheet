@@ -3,6 +3,15 @@ const find = selector => viewer.querySelector(selector);
 const all = selector => [...viewer.querySelectorAll(selector)];
 const loading = find('.loading');
 
+// A catalogue jump may arrive before the lazy-loaded house is ready.
+const tryColour = document.querySelector('#roof-colours a');
+let pendingColour;
+let previewColour = button => { pendingColour = button; };
+tryColour.onclick = () => {
+  const button = document.querySelector('#palette [aria-pressed=true]');
+  if (button) previewColour(button);
+};
+
 const observer = new IntersectionObserver(([entry]) => {
   if (!entry.isIntersecting) return;
   observer.disconnect();
@@ -121,6 +130,7 @@ async function init() {
     find('#paint-picker').hidden=index>0 && index!==2;
     showPaint();
     toggle.hidden=index!==2;
+    find('#roof-estimate').hidden=index!==0;
     const detail=find('.config a');
     detail.href=index<0?'#products':'#product-'+(index+1);
     frameView();
@@ -165,7 +175,7 @@ async function init() {
   function applyPaint(material,button) {
     colours.set(material,button);
     material.color.set(button.style.getPropertyValue('--paint'));
-    const zinc=button===swatches[0];
+    const zinc=button===swatches[0] || button.dataset.nameEn==='Zinc';
     material.metalness=zinc ? .38 : .2;
     material.roughness=zinc ? .28 : .4;
   }
@@ -181,6 +191,10 @@ async function init() {
     showPaint();
     requestDraw();
   });
+  previewColour=button=>{
+    applyPaint(paint,button);
+    choose('home',0);
+  };
   spin.onclick=()=>{idleUntil=0;setSpin(!rotating)};
   find('#reset-view').onclick=()=>{
     choose('home');
@@ -203,6 +217,9 @@ async function init() {
     updateExpand();
   };
   document.addEventListener('fullscreenchange',updateExpand);
+  find('#roof-estimate').onclick=()=>{
+    if(document.fullscreenElement===viewer || viewer.classList.contains('expanded')) expand.click();
+  };
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape') {
       viewer.classList.remove('expanded');
@@ -325,4 +342,5 @@ async function init() {
   window.addEventListener('hashchange',openSolar);
   document.querySelector('#product-4 a[href="#solar"]').addEventListener('click',openSolar);
   openSolar();
+  if(pendingColour) previewColour(pendingColour);
 }

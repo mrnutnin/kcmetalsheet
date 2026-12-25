@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="assets/css/index-corporate.css?v=926454e5ecb1">
   <link rel="stylesheet" href="assets/css/home.css?v=042662070591">
   <link rel="stylesheet" href="assets/css/stories.css?v=47dbbaa7f87b">
-  <link rel="stylesheet" href="assets/css/showroom.css?v=296ad3d9df0c">
+  <link rel="stylesheet" href="assets/css/showroom.css?v=77e937c52dd0">
   <link rel="stylesheet" href="assets/css/roof-inputs.css?v=965f57cd6743">
 </head>
 
@@ -167,6 +167,7 @@
           </div>
           <button id="shutter-toggle" class="action" hidden><span data-th="เปิดประตู" data-en="Open shutter">เปิดประตู</span></button>
           <a class="factsheet" href="#products"><span data-th="ดูรายละเอียดสินค้า" data-en="Product details">ดูรายละเอียดสินค้า</span> →</a>
+          <a id="roof-estimate" hidden class="factsheet" href="#quick-roof"><span data-th="คำนวณแผ่นหลังคา" data-en="Roof calculator">คำนวณแผ่นหลังคา</span> →</a>
           <a class="consult" href="#contract"><span data-th="ปรึกษาทีมขาย" data-en="Contact sales">ปรึกษาทีมขาย</span> →</a>
         </div>
         <div class="energy-panel" hidden>
@@ -198,7 +199,6 @@
           <a href="#product-4" class="factsheet"><span data-th="ดูระบบโซลาร์เซลล์" data-en="Explore solar systems">ดูระบบโซลาร์เซลล์</span> →</a>
         </div>
       </div>
-      <a class="factsheet" href="#quick-roof"><span data-th="คำนวณแผ่นหลังคา" data-en="Roof calculator">คำนวณแผ่นหลังคา</span> →</a>
       <small class="model-note"><span data-th="แบบจำลองแสดงตำแหน่งติดตั้งโดยประมาณ สีและสัดส่วนอาจต่างจากสินค้าจริง" data-en="Illustrative layout only. Actual colours and dimensions may vary.">แบบจำลองแสดงตำแหน่งติดตั้งโดยประมาณ สีและสัดส่วนอาจต่างจากสินค้าจริง</span></small>
     </div>
   </section>
@@ -269,6 +269,29 @@
           </div>
         </fieldset>
         <div class="gauge-reading"><span data-th="ค่าที่อ่านได้" data-en="Reading">ค่าที่อ่านได้</span> <output>0.350 mm</output></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roof-colours" class="corp-section" aria-labelledby="colour-title">
+    <div class="container">
+      <div class="eyebrow">RODTANK COLOUR CATALOGUE</div>
+      <h2 id="colour-title" data-th="แคตตาล็อกสีหลังคาเมทัลชีท" data-en="Metal roofing colours">แคตตาล็อกสีหลังคาเมทัลชีท</h2>
+      <div class="colour-layout">
+        <div class="sheet-view">
+          <canvas width="1200" height="680" aria-label="ตัวอย่างแผ่นหลังคา / Roofing sample"></canvas>
+          <button id="prev-colour" aria-label="สีก่อนหน้า / Previous colour"><i class="fa fa-angle-left"></i></button>
+          <button id="next-colour" aria-label="สีถัดไป / Next colour"><i class="fa fa-angle-right"></i></button>
+          <label><i class="fa fa-rotate-right"></i><span data-th="หมุนแผ่น" data-en="Rotate sheet">หมุนแผ่น</span>
+            <input type="range" min="-180" max="180" value="-24">
+          </label>
+        </div>
+        <div class="colour-options">
+          <div class="colour-name" aria-live="polite"><div><h3></h3><span></span></div><small></small></div>
+          <div id="palette" role="group" aria-label="เลือกสี / Select colour"></div>
+          <a class="action" href="#showroom"><span data-th="ดูสีนี้บนบ้าน 3D" data-en="View on the 3D house">ดูสีนี้บนบ้าน 3D</span> →</a>
+          <small data-th="สีบนหน้าจออาจต่างจากสินค้าจริง โปรดเทียบกับแผ่นตัวอย่างก่อนสั่งซื้อ" data-en="Screen colours may vary. Check a physical sample before ordering.">สีบนหน้าจออาจต่างจากสินค้าจริง โปรดเทียบกับแผ่นตัวอย่างก่อนสั่งซื้อ</small>
+        </div>
       </div>
     </div>
   </section>
@@ -616,7 +639,8 @@
   <script src="assets/js/locations.js?v=be2f77daa539"></script>
   <script src="assets/js/publication-badge.js?v=a58b45e37f46"></script>
   <script src="assets/js/home.js?v=d78de539d040"></script>
-  <script type="module" src="assets/js/showroom.js?v=b704f4ed24be"></script>
+  <script type="module" src="assets/js/roof-colours.js?v=1da3fce7e699"></script>
+  <script type="module" src="assets/js/showroom.js?v=8ea4d4113627"></script>
   <script src="assets/js/footer-loader.js?v=3f3c60677637"></script>
   <script src="assets/js/roof-calculator.js?v=4f0da5066782"></script>
 </body>
