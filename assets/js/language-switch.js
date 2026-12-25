@@ -1,4 +1,8 @@
 function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-placeholder-th]").forEach(input => {
+        input.placeholder = input.getAttribute("data-placeholder-" + lang);
+    });
     // 1. เปลี่ยนข้อความในหน้าเว็บ (เหมือนเดิม)
     const elements = document.querySelectorAll('[data-th], [data-en]');
     elements.forEach(el => {

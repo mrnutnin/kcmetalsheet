@@ -1,720 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 
 <head>
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="K.C. METAL SHEET PUBLIC CO.,LTD">
+  <meta name="description"
+    content="K.C. METAL SHEET PUBLIC CO.,LTD ผู้ผลิต นำเข้า และ จัดจำหน่าย วัสดุก่อสร้าง ภายใต้แบรนด์ รถถัง มีสาขาครอบคลุมทั่วประเทศ">
+  <meta name="keywords" content="หลังคาเหล็กตรารถถัง, หลังคาเมทัลชีท, เมทัลชีท, วัสดุก่อสร้าง">
+  <meta name="author" content="หลังคาเหล็กตรารถถัง">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <title>Location - KCM</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800&display=swap"
+    rel="stylesheet">
+
+  <title>ค้นหาสาขา | บริษัท เค.ซี.เมททอลชีท จำกัด (มหาชน) | KCM</title>
 
   <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/templatemo-chain-app-dev.css">
-  <link rel="stylesheet" href="assets/css/glass-theme.css">
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <style>
-    body {
-      background: #f5f7fb;
-      font-family: 'Kanit';
-    }
-
-    .section-title {
-      text-align: center;
-      margin: 50px 0 30px;
-    }
-
-    .section-title h1 {
-      font-weight: 700;
-      color: #0d2b6b;
-    }
-
-    .branch-wrapper {
-      background: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
-    }
-
-    .map-box {
-      height: 550px;
-      overflow: hidden;
-      border-radius: 15px;
-    }
-
-    .map-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .branch-list {
-      height: 550px;
-      overflow-y: auto;
-      padding-right: 10px;
-    }
-
-    .branch-card {
-      display: grid;
-      grid-template-columns: 110px minmax(0, 1fr);
-      gap: 12px;
-      align-items: start;
-      padding: 12px;
-      border-bottom: 1px solid #eee;
-      cursor: pointer;
-      transition: all .3s ease;
-    }
-
-    .branch-card:hover {
-      background: #f5f8ff;
-    }
-
-    .branch-card.active {
-      background: #e8f0fe;
-      border-left: 5px solid #052c65;
-      box-shadow: 0 3px 10px rgba(252, 253, 255, 0.15);
-    }
-
-    .branch-card.active h6 {
-      color: #052c65;
-      font-weight: 700;
-    }
-
-    .branch-card img {
-      width: 110px;
-      height: 78px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 10px;
-      border: 1px solid #e6ebf5;
-      padding: 6px;
-    }
-
-    .branch-number {
-      width: 35px;
-      height: 35px;
-      background: #0d47a1;
-      color: white;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .branch-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .branch-info h5 {
-      font-weight: 700;
-    }
-
-    .detail-btn {
-      min-width: 120px;
-    }
-
-    .summary-box {
-      background: white;
-      border-radius: 15px;
-      padding: 20px;
-      text-align: center;
-      height: 100%;
-      box-shadow: 0 3px 15px rgba(0, 0, 0, .05);
-    }
-
-    .summary-icon {
-      width: 60px;
-      height: 60px;
-      background: black;
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: auto;
-      font-size: 24px;
-      margin-bottom: 10px;
-    }
-
-    /* ************************ */
-
-    .page-banner {
-      background: linear-gradient(135deg, #1a235a 0%, #2b3990 100%);
-      padding: 180px 0 100px 0;
-      color: #fff;
-      text-align: center;
-    }
-
-    .price-card {
-      background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-      padding: 40px;
-      margin-top: -60px;
-      position: relative;
-      z-index: 10;
-    }
-
-    .stock-value {
-      font-size: 80px;
-      font-weight: 700;
-      color: #2b3990;
-      line-height: 1;
-      margin-bottom: 5px;
-    }
-
-    .status-up {
-      color: #28a745;
-      font-weight: 600;
-      font-size: 20px;
-    }
-
-    .status-down {
-      color: #dc3545;
-      font-weight: 600;
-      font-size: 20px;
-    }
-
-    .info-label {
-      color: #888;
-      font-size: 16px;
-    }
-
-    .info-value {
-      font-weight: 600;
-      color: #333;
-      font-size: 18px;
-    }
-
-    .set-link-btn {
-      display: inline-block;
-      background: #ff581f;
-      color: #fff !important;
-      padding: 12px 30px;
-      border-radius: 30px;
-      font-weight: 600;
-      transition: 0.3s;
-      margin-top: 30px;
-      text-decoration: none;
-    }
-
-    .set-link-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(255, 88, 31, 0.3);
-    }
-
-    .divider-custom {
-      width: 60px;
-      height: 4px;
-      background: #ff581f;
-      margin: 15px auto;
-      border-radius: 2px;
-    }
-
-    /* ปุ่มเปลี่ยนภาษา */
-    .lang-switch .lang-btn {
-      border: 1px solid #ddd;
-      background: #fff;
-      padding: 2px 8px;
-      cursor: pointer;
-      font-size: 14px;
-      margin-left: 2px;
-    }
-
-    .lang-switch .lang-btn.active {
-      background: #2b3990;
-      color: #fff;
-      border-color: #2b3990;
-    }
-
-    #map {
-      width: 100%;
-      height: 100%;
-    }
-
-    .map-box #map {
-      width: 100%;
-      height: 100%;
-    }
-
-    @media (max-width: 991.98px) {
-      .page-banner {
-        padding: 145px 0 70px 0;
-      }
-
-      .branch-wrapper {
-        padding: 14px;
-      }
-
-      .map-box,
-      .branch-list {
-        height: auto;
-      }
-
-      .map-box iframe {
-        min-height: 320px;
-      }
-
-      .branch-list {
-        margin-top: 14px;
-        max-height: none;
-        overflow-y: visible;
-        padding-right: 0;
-      }
-
-      .summary-box {
-        height: auto;
-      }
-    }
-
-    @media (max-width: 767.98px) {
-      .section-title {
-        margin: 30px 0 20px;
-      }
-
-      .section-title h1 {
-        font-size: 1.5rem;
-      }
-
-      .branch-card {
-        grid-template-columns: 82px minmax(0, 1fr);
-        gap: 10px;
-        align-items: start;
-        padding: 10px;
-      }
-
-      .branch-card img {
-        width: 82px;
-        height: 62px;
-        padding: 5px;
-      }
-
-      .branch-info {
-        width: 100%;
-      }
-
-      .branch-info .d-flex {
-        flex-direction: column;
-        align-items: flex-start !important;
-        gap: 6px;
-      }
-
-      .branch-info a.py-0.px-2 {
-        padding: 0 !important;
-      }
-
-      .map-box iframe {
-        min-height: 260px;
-      }
-
-      .stock-value {
-        font-size: 52px;
-      }
-    }
-  </style>
-
+  <link rel="stylesheet" href="assets/css/fontawesome.css">
+  <link rel="stylesheet" href="assets/css/index-corporate.css">
+  <link rel="stylesheet" href="assets/css/branches.css">
 </head>
 
-<body>
-
-  <div id="shared-header" data-active-main="location"></div>
-
-  <div class="page-banner">
+<body id="top">
+  <header data-page="location-warehouse.html"></header>
+  <script src="assets/js/corporate-header.js"></script>
+  <main class="branches">
     <div class="container">
-      <h2 class="lang-text" data-th="สาขาทั้งหมด" data-en="All Branches">สาขาทั้งหมดของเรา</h2>
-      <div class="divider-custom"></div>
-      <p class="lang-text" data-th="บริษัท เค.ซี.เมททอลชีท จำกัด (มหาชน)" data-en="K.C. METAL SHEET PUBLIC CO.,LTD">
-        บริษัท เค.ซี.เมททอลชีท จำกัด (มหาชน)</p>
-    </div>
-  </div>
-
-  <div class="container">
-
-    <div class="branch-wrapper">
-
-      <div class="row">
-
-        <!-- MAP -->
-        <div class="col-lg-6">
-
-          <div class="map-box">
-            <iframe id="branchMap" width="100%" height="550" style="border:0;" loading="lazy" allowfullscreen
-              src="https://maps.google.com/maps?q=16.400045746986883,102.8706809213692&z=15&output=embed">
-            </iframe>
-          </div>
-
+      <div class="intro">
+        <div>
+          <div class="eyebrow">KCM BRANCHES</div>
+          <h1 data-th="ค้นหาสาขา" data-en="Find a branch">ค้นหาสาขา</h1>
         </div>
-
-        <!-- BRANCH LIST -->
-        <div class="col-lg-6">
-
-          <div class="branch-list">
-
-            <div class="branch-card active" onclick="showBranch(this,16.400045746986883, 102.8706809213692)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาสำนักงานใหญ่</h6>
-
-                  <a href="https://www.google.com/maps?q=16.400045746986883,102.8706809213692" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1">
-                  <i class="fa fa-phone"></i> 043-306999
-                </p>
-                <small>
-                  <i class='fas fa-map-marked-alt'></i> 567 หมู่ 2 ต.พระลับ อ.เมือง จ.ขอนแก่น 40000
-                </small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,16.399760794280507, 102.86994583981561)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาขอนแก่น</h6>
-
-                  <a href="https://www.google.com/maps?q=16.399760794280507,102.86994583981561" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 085-6814061, 085-6814062</p>
-                <small><i class='fas fa-map-marked-alt'></i> 567 หมู่ 2 ต.พระลับ อ.เมือง จ.ขอนแก่น 40000</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,16.488279, 102.396762)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาหนองเรือ</h6>
-
-                  <a href="https://www.google.com/maps?q=16.488279,102.396762" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 061-0200505</p>
-                <small><i class='fas fa-map-marked-alt'></i> 251 หมู่ 21 ต.กุดกว้าง อ.หนองเรือ จ.ขอนแก่น 40000</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,16.818401108717183, 100.29256171653995)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาพิษณุโลก</h6>
-
-                  <a href="https://www.google.com/maps?q=16.818401108717183,100.29256171653995" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 085-6814020, 085-6814021</p>
-                <small><i class='fas fa-map-marked-alt'></i> 602/45 ถนนมิตรภาพ ต.ในเมือง อ.เมือง จ.พิษณุโลก
-                  65000</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,17.250332, 104.011882)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาสกลนคร</h6>
-
-                  <a href="https://www.google.com/maps?q=17.250332,104.011882" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 043-306999</p>
-                <small><i class='fas fa-map-marked-alt'></i> 381 หมู่ 10 ต.ขมิ้น อ.เมือง จ.สกลนคร 47000</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,17.547771283803062, 100.1859808625871)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาอุตรดิตถ์</h6>
-
-                  <a href="https://www.google.com/maps?q=17.547771283803062,100.1859808625871" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 093-3207776</p>
-                <small><i class='fas fa-map-marked-alt'></i> 24/3 หมุ่ 8 ต.หาดกรวด อ.เมือง จ.อุตรดิตถ์ 53000</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,14.925921, 103.142492)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาบุรีรัมย์</h6>
-
-                  <a href="https://www.google.com/maps?q=14.925921,103.142492" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 085-6814035, 085-6814037</p>
-                <small><i class='fas fa-map-marked-alt'></i> 171 หมู่ 16 ต.สวายจีก อ.เมือง จ.บุรีรัมย์ 31000</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,16.257965, 103.27903)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขามหาสารคาม</h6>
-
-                  <a href="https://www.google.com/maps?q=16.257965,103.27903" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 085-6814046, 085-6814047</p>
-                <small><i class='fas fa-map-marked-alt'></i> 163 หมู่ 12 ต.ท่าขอนยาง อ.กันทรวิชัย จ.มหาสารคาม
-                  44150</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,15.846146796110073, 102.61548910387611)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาเมืองพล</h6>
-
-                  <a href="https://www.google.com/maps?q=15.846146796110073,102.61548910387611" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 088-5482255</p>
-                <small><i class='fas fa-map-marked-alt'></i> 127 หมู่ 6 ต.เก่างิ้ว อ.พล จ.ขอนแก่น 40120</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,15.1118157780209, 102.101861793079)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขานครราชสีมา</h6>
-
-                  <a href="https://www.google.com/maps?q=15.1118157780209,102.101861793079" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 085-6814070, 085-6814071</p>
-                <small><i class='fas fa-map-marked-alt'></i> 192 หมู่ 9 ถนนสุรนารายณ์ ต.โคกสูง อ.เมือง จ.นครราชสีมา
-                  30000</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,15.229596, 102.369896)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาโนนสูง</h6>
-
-                  <a href="https://www.google.com/maps?q=15.229596,102.369896" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 088-3403322, 093-3245522</p>
-                <small><i class='fas fa-map-marked-alt'></i> 89 หมู่ 17 ต.ธารปราสาท อ.โนนสูง จ.นครราชสีมา 30420</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,17.2393610348227, 102.90060320454616)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาอุดรธานี</h6>
-
-                  <a href="https://www.google.com/maps?q=17.2393610348227,102.90060320454616" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-                <p class="mb-1"><i class="fa fa-phone"></i> 085-6814066, 085-6814067</p>
-                <small><i class='fas fa-map-marked-alt'></i> 55 หมู่ 11 ต.หนองไผ่ อ.เมือง จ.อุดรธานี 41330</small>
-              </div>
-            </div>
-
-
-            <div class="branch-card" onclick="showBranch(this,16.67890222785574, 101.16294387370486)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาเพชรบูรณ์</h6>
-
-                  <a href="https://www.google.com/maps?q=16.67890222785574,101.16294387370486" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 081-9756662, 081-9756663</p>
-                <small><i class='fas fa-map-marked-alt'></i> 161 หมู่ 4 ต.บุ่งน้ำเต้า อ.หล่มสัก จ.เพชรบูรณ์
-                  67110</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,16.088012557713476, 103.55906879511352)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาร้อยเอ็ด</h6>
-
-                  <a href="https://www.google.com/maps?q=16.088012557713476,103.55906879511352" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 085-6814039, 085-6814072</p>
-                <small><i class='fas fa-map-marked-alt'></i> 188 หมู่ 2 ต.สีแก้ว อ.เมือง จ.ร้อยเอ็ด 45000</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,14.581869289311873, 101.00872937182312)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาสระบุรี</h6>
-
-                  <a href="https://www.google.com/maps?q=14.581869289311873,101.00872937182312" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 085-6814032, 085-6814033</p>
-                <small><i class='fas fa-map-marked-alt'></i> 36 ถนนมิตรภาพ ต.แก่งคอย อ.แก่งคอย จ.สระบุรี 18110</small>
-              </div>
-            </div>
-
-            <div class="branch-card" onclick="showBranch(this,15.303433989357986, 104.76330815092138)">
-              <img src="assets/images/logo-rodtank.png">
-              <div class="branch-info">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <h6 class="mb-0">สาขาอุบลราชธานี</h6>
-
-                  <a href="https://www.google.com/maps?q=15.303433989357986,104.76330815092138" target="_blank"
-                    onclick="event.stopPropagation();" class="py-0 px-2">
-                    <i class='fas fa-location-arrow'></i> เส้นทาง
-                  </a>
-                </div>
-
-                <p class="mb-1"><i class="fa fa-phone"></i> 088-5482223</p>
-                <small><i class='fas fa-map-marked-alt'></i> 168 หมู่ 9 ต.หนองขอน อ.เมืองจ.อุบลราชธานี 34000</small>
-              </div>
+        <label class="search">
+          <i class="fa fa-search" aria-hidden="true"></i>
+          <input id="search" type="search" aria-label="ค้นหาสาขา / Search branches" data-placeholder-en="Branch, province or phone" data-placeholder-th="สาขา จังหวัด หรือเบอร์โทร" placeholder="สาขา จังหวัด หรือเบอร์โทร">
+        </label>
+      </div>
+      <div class="locator">
+        <div class="directory">
+          <div class="results" role="status">
+            <span><b id="count">16</b> <span data-th="แห่ง" data-en="locations">แห่ง</span></span>
+            <span id="coverage"></span>
+          </div>
+          <div id="list">
+            <article data-coords="16.400045746986883,102.8706809213692">
+              <button type="button" data-th="สำนักงานใหญ่" data-en="Head Office">สำนักงานใหญ่</button>
+              <address lang="th">567 หมู่ 2 ต.พระลับ อ.เมือง จ.ขอนแก่น 40000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:043306999">043-306999</a></div>
+            </article>
+            <article data-coords="16.399760794280507,102.86994583981561">
+              <button type="button" data-th="สาขาขอนแก่น" data-en="Khon Kaen">สาขาขอนแก่น</button>
+              <address lang="th">567 หมู่ 2 ต.พระลับ อ.เมือง จ.ขอนแก่น 40000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0856814061">085-6814061</a> · <a href="tel:0856814062">085-6814062</a></div>
+            </article>
+            <article data-coords="16.488279,102.396762">
+              <button type="button" data-th="สาขาหนองเรือ" data-en="Nong Ruea">สาขาหนองเรือ</button>
+              <address lang="th">251 หมู่ 21 ต.กุดกว้าง อ.หนองเรือ จ.ขอนแก่น 40000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0610200505">061-0200505</a></div>
+            </article>
+            <article data-coords="16.818401108717183,100.29256171653995">
+              <button type="button" data-th="สาขาพิษณุโลก" data-en="Phitsanulok">สาขาพิษณุโลก</button>
+              <address lang="th">602/45 ถนนมิตรภาพ ต.ในเมือง อ.เมือง จ.พิษณุโลก 65000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0856814020">085-6814020</a> · <a href="tel:0856814021">085-6814021</a></div>
+            </article>
+            <article data-coords="17.250332,104.011882">
+              <button type="button" data-th="สาขาสกลนคร" data-en="Sakon Nakhon">สาขาสกลนคร</button>
+              <address lang="th">381 หมู่ 10 ต.ขมิ้น อ.เมือง จ.สกลนคร 47000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:043306999">043-306999</a></div>
+            </article>
+            <article data-coords="17.547771283803062,100.1859808625871">
+              <button type="button" data-th="สาขาอุตรดิตถ์" data-en="Uttaradit">สาขาอุตรดิตถ์</button>
+              <address lang="th">24/3 หมู่ 8 ต.หาดกรวด อ.เมือง จ.อุตรดิตถ์ 53000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0933207776">093-3207776</a></div>
+            </article>
+            <article data-coords="14.925921,103.142492">
+              <button type="button" data-th="สาขาบุรีรัมย์" data-en="Buri Ram">สาขาบุรีรัมย์</button>
+              <address lang="th">171 หมู่ 16 ต.สวายจีก อ.เมือง จ.บุรีรัมย์ 31000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0856814035">085-6814035</a> · <a href="tel:0856814037">085-6814037</a></div>
+            </article>
+            <article data-coords="16.257965,103.27903">
+              <button type="button" data-th="สาขามหาสารคาม" data-en="Maha Sarakham">สาขามหาสารคาม</button>
+              <address lang="th">163 หมู่ 12 ต.ท่าขอนยาง อ.กันทรวิชัย จ.มหาสารคาม 44150</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0856814046">085-6814046</a> · <a href="tel:0856814047">085-6814047</a></div>
+            </article>
+            <article data-coords="15.846146796110073,102.61548910387611">
+              <button type="button" data-th="สาขาเมืองพล" data-en="Mueang Phon">สาขาเมืองพล</button>
+              <address lang="th">127 หมู่ 6 ต.เก่างิ้ว อ.พล จ.ขอนแก่น 40120</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0885482255">088-5482255</a></div>
+            </article>
+            <article data-coords="15.1118157780209,102.101861793079">
+              <button type="button" data-th="สาขานครราชสีมา" data-en="Nakhon Ratchasima">สาขานครราชสีมา</button>
+              <address lang="th">192 หมู่ 9 ถนนสุรนารายณ์ ต.โคกสูง อ.เมือง จ.นครราชสีมา 30000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0856814070">085-6814070</a> · <a href="tel:0856814071">085-6814071</a></div>
+            </article>
+            <article data-coords="15.229596,102.369896">
+              <button type="button" data-th="สาขาโนนสูง" data-en="Non Sung">สาขาโนนสูง</button>
+              <address lang="th">89 หมู่ 17 ต.ธารปราสาท อ.โนนสูง จ.นครราชสีมา 30420</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0883403322">088-3403322</a> · <a href="tel:0933245522">093-3245522</a></div>
+            </article>
+            <article data-coords="17.2393610348227,102.90060320454616">
+              <button type="button" data-th="สาขาอุดรธานี" data-en="Udon Thani">สาขาอุดรธานี</button>
+              <address lang="th">55 หมู่ 11 ต.หนองไผ่ อ.เมือง จ.อุดรธานี 41330</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0856814066">085-6814066</a> · <a href="tel:0856814067">085-6814067</a></div>
+            </article>
+            <article data-coords="16.67890222785574,101.16294387370486">
+              <button type="button" data-th="สาขาเพชรบูรณ์" data-en="Phetchabun">สาขาเพชรบูรณ์</button>
+              <address lang="th">161 หมู่ 4 ต.บุ่งน้ำเต้า อ.หล่มสัก จ.เพชรบูรณ์ 67110</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0819756662">081-9756662</a> · <a href="tel:0819756663">081-9756663</a></div>
+            </article>
+            <article data-coords="16.088012557713476,103.55906879511352">
+              <button type="button" data-th="สาขาร้อยเอ็ด" data-en="Roi Et">สาขาร้อยเอ็ด</button>
+              <address lang="th">188 หมู่ 2 ต.สีแก้ว อ.เมือง จ.ร้อยเอ็ด 45000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0856814039">085-6814039</a> · <a href="tel:0856814072">085-6814072</a></div>
+            </article>
+            <article data-coords="14.581869289311873,101.00872937182312">
+              <button type="button" data-th="สาขาสระบุรี" data-en="Saraburi">สาขาสระบุรี</button>
+              <address lang="th">36 ถนนมิตรภาพ ต.แก่งคอย อ.แก่งคอย จ.สระบุรี 18110</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0856814032">085-6814032</a> · <a href="tel:0856814033">085-6814033</a></div>
+            </article>
+            <article data-coords="15.303433989357986,104.76330815092138">
+              <button type="button" data-th="สาขาอุบลราชธานี" data-en="Ubon Ratchathani">สาขาอุบลราชธานี</button>
+              <address lang="th">168 หมู่ 9 ต.หนองขอน อ.เมือง จ.อุบลราชธานี 34000</address>
+              <div class="phones"><i class="fa fa-phone"></i> <a href="tel:0885482223">088-5482223</a></div>
+            </article>
+            <div id="empty" hidden>
+              <p data-th="ไม่พบสาขาที่ตรงกับคำค้น" data-en="No matching locations">ไม่พบสาขาที่ตรงกับคำค้น</p>
+              <button data-th="แสดงทุกสาขา" data-en="Show all branches">แสดงทุกสาขา</button>
             </div>
           </div>
         </div>
+        <section id="map">
+          <iframe title="แผนที่สาขา / Branch map" allowfullscreen></iframe>
+          <div class="destination">
+            <h2></h2>
+            <a target="_blank" rel="noopener" class="action">
+              <i class="fa fa-location-arrow"></i><span data-th="นำทาง" data-en="Directions">นำทาง</span>
+            </a>
+          </div>
+        </section>
+      </div>
+      <div class="hours">
+        <span><i class="fa fa-clock-o"></i> <span data-th="จันทร์–เสาร์ 08.00–17.00 น. หยุดวันอาทิตย์" data-en="Mon–Sat 08:00–17:00, closed Sunday">จันทร์–เสาร์ 08.00–17.00 น. หยุดวันอาทิตย์</span></span>
+        <span><i class="fa fa-car"></i> <span data-th="มีที่จอดรถ" data-en="Parking available">มีที่จอดรถ</span></span>
+        <a href="tel:043306999"><i class="fa fa-phone"></i> <span data-th="สำนักงานใหญ่" data-en="Head office">สำนักงานใหญ่</span> 043-306999</a>
       </div>
     </div>
-
-    <!-- SUMMARY -->
-    <div class="row mt-4 g-3">
-
-      <div class="col-md-3">
-        <div class="summary-box">
-          <div class="summary-icon"><i class='fas fa-map-pin' style='color:white'></i></div>
-          <h6>ครอบคลุมทั่วประเทศ</h6>
-          <small>16 สาขา ใน 16 จังหวัด</small>
-        </div>
-      </div>
-
-      <div class="col-md-3">
-        <div class="summary-box">
-          <div class="summary-icon"><i class='far fa-clock' style='color:white'></i></div>
-          <h6>เวลาเปิดบริการ</h6>
-          <small>วันจันทร์-วันเสาร์ : 08:00 - 17.00 น.</small><br>
-          <small>วันอาทิตย์ : ปิดทำการ</small>
-        </div>
-      </div>
-
-      <div class="col-md-3">
-        <div class="summary-box">
-          <div class="summary-icon"><i class='fas fa-phone-alt' style='color:white'></i>
-          </div>
-          <h6>ติดต่อสอบถาม</h6>
-          <small>สำนักงานใหญ่</small><br>
-          <small>567 หมู่ 2 ถ.เลี่ยงเมือง ต.พระลับ อ.เมือง จ.ขอนแก่น 40000</small><br>
-          <small>โทร : 043-306999</small><br>
-          <small>kcm@kcmetalsheet.com</small>
-        </div>
-      </div>
-
-      <div class="col-md-3">
-        <div class="summary-box">
-          <div class="summary-icon"><i class='fas fa-car-side' style='color:white'></i>
-          </div>
-          <h6>เดินทางสะดวก</h6>
-          <small>มีที่จอดรถพร้อม</small>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-
+  </main>
   <div id="shared-footer"></div>
-
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/custom.js"></script>
   <script src="assets/js/language-switch.js"></script>
-  <script src="assets/js/header-loader.js"></script>
   <script src="assets/js/footer-loader.js"></script>
-
-  <script>
-
-    function showBranch(lat, lng) {
-      document.getElementById("branchMap").src =
-        `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
-    }
-
-    function showBranch(element, lat, lng) {
-      document.querySelectorAll('.branch-card').forEach(card => {
-        card.classList.remove('active');
-      });
-      element.classList.add('active');
-
-      document.getElementById('branchMap').src =
-        `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
-    }
-
-  </script>
-
+  <script src="assets/js/branches.js"></script>
 </body>
-
 </html>
