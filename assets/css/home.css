@@ -1,3 +1,11 @@
+.hero .slogan {
+  border-left: 4px solid #ed3045;
+  padding-left: 14px;
+  color: white;
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 500;
+  line-height: 1.4;
+}
 .figures {
   color: white;
   padding: 42px 0 50px;

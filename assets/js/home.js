@@ -89,7 +89,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 
 // Reuse the first three entries from each page without running its scripts.
 async function showLatest(url, selector, target) {
-  const response = await fetch(url);
+  const response = await fetch(url, { cache: 'no-cache' });
   if (!response.ok) return;
   const template = document.createElement('template');
   template.innerHTML = await response.text();

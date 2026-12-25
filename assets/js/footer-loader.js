@@ -12,6 +12,18 @@ document.addEventListener('DOMContentLoaded', async function () {
       var savedLang = localStorage.getItem('selectedLanguage') || 'th';
       setLang(savedLang);
     }
+
+    const counter = mount.querySelector('#site-visits');
+    if (!counter) return;
+    const visits = await fetch('visits.php', {
+      method: 'POST',
+      headers: { 'X-KCM-Visit': '1' }
+    });
+    if (!visits.ok || !visits.headers.get('content-type')?.includes('application/json')) return;
+    const { total } = await visits.json();
+    if (!Number.isSafeInteger(total) || total < 1) return;
+    counter.querySelector('strong').textContent = total.toLocaleString('en-US');
+    counter.hidden = false;
   } catch (error) {
     console.error(error);
   }
