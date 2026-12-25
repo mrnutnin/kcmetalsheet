@@ -141,3 +141,16 @@ for (const preview of document.querySelectorAll('.product-preview')) {
 productView.addEventListener('click', event => {
   if (event.target === productView) productView.close();
 });
+
+const gauge = document.querySelector('.micrometer');
+function updateGauge() {
+  const mm = Number(gauge.querySelector('input:checked').value);
+  // The initial drawing spans 28 SVG units at 0.35 mm. Keep both faces in contact.
+  const scale = mm / 0.35;
+  gauge.querySelector('#sample-sheet').style.transform = `scaleX(${scale})`;
+  gauge.querySelector('#gauge-spindle').style.transform = `translateX(${28 * (scale - 1)}px)`;
+  gauge.querySelector('#gauge-value').textContent = mm.toFixed(3);
+  gauge.querySelector('output').value = mm.toFixed(3) + ' mm';
+}
+gauge.addEventListener('change', updateGauge);
+window.addEventListener('pageshow', updateGauge);

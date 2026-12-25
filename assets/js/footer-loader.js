@@ -13,6 +13,14 @@ document.addEventListener('DOMContentLoaded', async function () {
       setLang(savedLang);
     }
 
+    const open = mount.querySelector('#contact-open');
+    const dialog = mount.querySelector('#contact-options');
+    open.onclick = () => dialog.showModal();
+    dialog.onclick = event => {
+      if (event.target === dialog || event.target.closest('button, a')) dialog.close();
+    };
+    dialog.onclose = () => open.focus({ preventScroll: true });
+
     const counter = mount.querySelector('#site-visits');
     if (!counter) return;
     const visits = await fetch('visits.php', {

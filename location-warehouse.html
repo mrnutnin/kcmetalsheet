@@ -26,8 +26,8 @@
 
   <link href="vendor/bootstrap/css/bootstrap.min.css?v=62f74b1cf824" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/fontawesome.css?v=44ce297fce50">
-  <link rel="stylesheet" href="assets/css/index-corporate.css?v=bb4bbfbbce33">
-  <link rel="stylesheet" href="assets/css/branches.css?v=a05095cec1ab">
+  <link rel="stylesheet" href="assets/css/index-corporate.css?v=926454e5ecb1">
+  <link rel="stylesheet" href="assets/css/branches.css?v=c2e1338fe43b">
 </head>
 
 <body id="top">
@@ -40,10 +40,18 @@
           <div class="eyebrow">KCM BRANCHES</div>
           <h1 data-th="ค้นหาสาขา" data-en="Find a branch">ค้นหาสาขา</h1>
         </div>
+        <button type="button" id="nearby" class="action">
+          <i class="fa fa-location-arrow" aria-hidden="true"></i>
+          <span data-th="สาขาใกล้ฉัน" data-en="Near me">สาขาใกล้ฉัน</span>
+        </button>
         <label class="search">
           <i class="fa fa-search" aria-hidden="true"></i>
           <input id="search" type="search" aria-label="ค้นหาสาขา / Search branches" data-placeholder-en="Branch, province or phone" data-placeholder-th="สาขา จังหวัด หรือเบอร์โทร" placeholder="สาขา จังหวัด หรือเบอร์โทร">
         </label>
+      </div>
+      <div class="nearby-result">
+        <span id="nearby-status" role="status"></span>
+        <button type="button" id="show-all" hidden data-th="แสดงทุกสาขา" data-en="Show all branches">แสดงทุกสาขา</button>
       </div>
       <div class="locator">
         <div class="directory">
@@ -77,8 +85,8 @@
   </main>
   <div id="shared-footer"></div>
   <script src="assets/js/language-switch.js?v=2c6960841f4e"></script>
-  <script src="assets/js/footer-loader.js?v=891922df2325"></script>
-  <script src="assets/js/locations.js?v=2169acfc83eb"></script>
-  <script src="assets/js/branches.js?v=ac73fc1a7aef"></script>
+  <script src="assets/js/footer-loader.js?v=3f3c60677637"></script>
+  <script src="assets/js/locations.js?v=be2f77daa539"></script>
+  <script src="assets/js/branches.js?v=9c447b0e0d19"></script>
 </body>
 </html>

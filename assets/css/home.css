@@ -1,4 +1,5 @@
 .hero .slogan {
+  margin-bottom: 4px;
   border-left: 4px solid #ed3045;
   padding-left: 14px;
   color: white;
@@ -172,3 +173,43 @@
 .map-field, #province-details { background-color: white; }
 #updates { background: #f3f6fb; }
 #updates .factsheet { display: inline-block; margin-top: 24px; }
+
+.thickness-link { display: inline-block; color: white; text-decoration: underline; text-underline-offset: 4px; margin: 0 0 16px; }
+.thickness-link:hover { color: white; text-decoration-thickness: 2px; }
+.thickness-layout { display: grid; grid-template-columns: 1fr 1.08fr; gap: 6%; align-items: center; }
+#thickness .eyebrow { font-size: 12px; color: var(--red); margin-bottom: 14px; }
+#thickness h2 { line-height: 1.35; }
+#thickness small { color: #52617a; display: block; }
+#thickness dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 18px 0; }
+#thickness dd { margin: 0; color: #485672; }
+.sheet-section { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 24px 0 8px; font-size: 14px; }
+.sheet-section span { display: block; text-align: center; background: #a21c33; color: white; line-height: 24px; }
+.sheet-section span:nth-child(2) { line-height: 42px; color: var(--navy); background: linear-gradient(105deg,#b4c3d5,#eef3f9,#adbdcf); }
+.sheet-section b { display: flex; align-items: center; gap: 6px; }
+.sheet-section b:first-child::after, .sheet-section b:last-child::before { content: ''; width: 9px; height: 42px; border: 2px solid; border-right: 0; }
+.sheet-section b:last-child::before { transform: rotate(180deg); height: 90px; }
+.micrometer { padding: clamp(18px, 3vw, 42px); background: #f2f6fb; border: 1px solid var(--line); border-radius: 16px; }
+.micrometer h3 { font-size: clamp(22px,2vw,30px); }
+.micrometer svg { width: 100%; display: block; margin: 18px 0; background: radial-gradient(#c9d6e6 1px,transparent 1px) 0 0 / 16px 16px; }
+#sample-sheet { transform-origin: 136px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  #sample-sheet, #gauge-spindle { transition: transform .35s ease-in-out; }
+}
+.micrometer legend { font-size: 16px; font-weight: 500; }
+.sample-options { display: grid; grid-template-columns: repeat(5,1fr); gap: clamp(4px,.6vw,10px); }
+.sample-options label { position: relative; cursor: pointer; }
+.sample-options input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.sample-options span { display: block; text-align: center; line-height: 44px; font-variant-numeric: tabular-nums; background: white; border: 1px solid #b9c6d7; border-radius: 7px; }
+.sample-options label:hover span { border-color: var(--red); }
+.sample-options input:checked + span { background: var(--navy); color: white; border-color: var(--navy); }
+.sample-options input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+.gauge-reading { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; border-top: 1px solid #cbd7e5; padding-top: 14px; }
+.gauge-reading output { font-weight: 500; font-size: 22px; font-variant-numeric: tabular-nums; }
+@media (max-width: 991px) {
+  .thickness-layout { grid-template-columns: 1fr; gap: 30px; }
+  .micrometer svg { max-width: 520px; margin-inline: auto; }
+}
+@media (max-width: 420px) {
+  #thickness h2 { font-size: 6.6vw; }
+  .sample-options { font-size: 14px; }
+}

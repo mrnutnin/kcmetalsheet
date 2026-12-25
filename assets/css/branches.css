@@ -42,3 +42,13 @@ address { margin: 4px 0 8px; font-size: 15px; color: #505f76; }
   article { padding: 14px 16px; }
   .hours { display: grid; font-size: 14px; }
 }
+
+#nearby { gap: 10px; scroll-margin-top: 24px; }
+.nearby-result { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+#nearby-status:not(:empty) { margin-top: 12px; }
+#show-all { margin-top: 12px; color: var(--red); text-decoration: underline; }
+.distance { color: #505f76; font-size: 14px; }
+.distance a { margin-left: 16px; color: var(--red); font-weight: 500; }
+@media (min-width: 992px) {
+  #nearby { margin-left: auto; margin-right: 16px; }
+}
