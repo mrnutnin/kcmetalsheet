@@ -5,6 +5,7 @@ const year = filters.querySelector('#year');
 const publications = [...document.querySelectorAll('.documents article')];
 
 for (const article of publications) {
+  addPublicationBadge(article);
   const value = article.querySelector('time').dateTime.slice(0, 4);
   article.dataset.year = value;
   if (!year.querySelector(`option[value="${value}"]`)) {

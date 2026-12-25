@@ -96,6 +96,7 @@ async function showLatest(url, selector, target) {
   const container = document.querySelector(target);
   for (const article of [...template.content.querySelectorAll(selector)].slice(0, 3)) {
     if (target === '#latest') {
+      addPublicationBadge(article);
       const link = article.querySelector('a');
       link.prepend(article.querySelector('time'));
       link.removeAttribute('id');
